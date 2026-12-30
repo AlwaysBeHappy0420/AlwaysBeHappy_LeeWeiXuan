@@ -1,197 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lee Wei Xuan – Game Developer</title>
-  <meta name="description" content="Lee Wei Xuan – Malaysian game developer. Unity, shaders, game AI, tools. Portfolio, case studies and resume." />
-  <meta name="theme-color" content="#14112a" />
-  <meta property="og:title" content="Lee Wei Xuan – Game Developer" />
-  <meta property="og:description" content="Malaysian game developer. Unity, shaders, game AI. Portfolio and resume." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314112a'/%3E%3Ccircle cx='22' cy='25' r='3.5' fill='%23ffd464'/%3E%3Ccircle cx='42' cy='25' r='3.5' fill='%23ffd464'/%3E%3Cpath d='M19 38q13 14 26 0' fill='none' stroke='%23ffd464' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Hanken+Grotesk:wght@300..700&family=Noto+Sans+SC:wght@300..700&family=Noto+Sans+JP:wght@300..700&display=swap" />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<title>Lee Wei Xuan – Game Developer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lee Wei Xuan – Malaysian game developer. Unity, shaders, game AI, tools. Portfolio, case studies and resume.">
+<meta name="theme-color" content="#ffcf3f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lee Wei Xuan – Game Developer">
+<meta property="og:description" content="Malaysian game developer. Unity, shaders, game AI. Portfolio and resume.">
+<meta property="og:url" content="https://alwaysbehappy0420.github.io/AlwaysBeHappy_LeeWeiXuan/">
+<meta property="og:image" content="https://alwaysbehappy0420.github.io/AlwaysBeHappy_LeeWeiXuan/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffcf3f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%2314112a'/%3E%3Cellipse cx='25' cy='31' rx='4' ry='6' fill='%23ffcf3f'/%3E%3Cellipse cx='40' cy='31' rx='4' ry='6' fill='%23ffcf3f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#about">Skip to content</a>
-  <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="cursor" aria-hidden="true"><i></i></div>
-  <canvas id="field" aria-hidden="true"></canvas>
+<!-- The language wipe and the landscape sit behind everything -->
+<div id="wipe"></div>
+<canvas id="back" aria-hidden="true"></canvas>
 
-  <!-- NAV -->
-  <header class="nav" id="nav">
-    <a class="nav-mark" href="#hero" data-nav="hero" data-i18n="name">Lee Wei Xuan</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#about" data-nav="about" data-i18n="nav_about">About</a>
-      <a href="#projects" data-nav="projects" data-i18n="nav_projects">Projects</a>
-      <a href="#work" data-nav="work" data-i18n="nav_work">Current Work</a>
-      <a href="#resume" data-nav="resume" data-i18n="nav_resume">Resume</a>
-      <a href="#contact" data-nav="contact" data-i18n="nav_contact">Contact</a>
-    </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中</button>
-      <button type="button" data-lang="jp" aria-pressed="false" lang="ja">日</button>
+<a class="skip" href="#about">Skip to content</a>
+<header>
+  <nav aria-label="Primary">
+    <a href="#about" data-t="nav_about">About</a>
+    <a href="#projects" data-t="nav_projects">Projects</a>
+    <a href="#work" data-t="nav_work">Current Work</a>
+    <a href="#resume" data-t="nav_resume">Resume</a>
+    <a href="#contact" data-t="nav_contact">Contact</a>
+  </nav>
+</header>
+<button id="menu" aria-expanded="false" aria-controls="sheet" data-t="menu">Menu</button>
+<div id="sheet" hidden></div>
+<nav id="lang" aria-label="Language">
+  <button data-lang="en" lang="en" aria-label="En: English">En</button>
+  <button data-lang="zh" lang="zh-CN" aria-label="简体中文">简</button>
+  <button data-lang="hant" lang="zh-Hant" aria-label="繁體中文">繁</button>
+  <button data-lang="jp" lang="ja" aria-label="日本語">日</button>
+</nav>
+
+<main>
+  <!-- The name is drawn into #stage from js/name.js; the dot of the i is #ball -->
+  <section class="hero">
+    <h1 class="sr" data-t="name">Lee Wei Xuan</h1>
+    <svg id="stage" aria-hidden="true"></svg>
+    <p id="loading" class="sr" role="status" data-t="loading" hidden>Loading</p>
+    <div class="foot">
+      <p data-t="hero_desc">I am a Malaysian game developer, and you’ve come to the right place if you’re looking for a strong and reliable one.</p>
+      <a class="btn" href="PDFs/Resume_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener" data-t="hero_cta">Download Resume</a>
     </div>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" data-i18n="menu">Menu</button>
-  </header>
-  <div class="sheet" id="sheet" aria-hidden="true">
-    <a href="#about" data-i18n="nav_about">About</a>
-    <a href="#projects" data-i18n="nav_projects">Projects</a>
-    <a href="#work" data-i18n="nav_work">Current Work</a>
-    <a href="#resume" data-i18n="nav_resume">Resume</a>
-    <a href="#contact" data-i18n="nav_contact">Contact</a>
-  </div>
+  </section>
 
-  <main id="main">
-    <!-- HERO: the name is drawn by the particle canvas -->
-    <section class="hero" id="hero" data-section="hero">
-      <h1 class="sr-only" data-i18n="name">Lee Wei Xuan</h1>
-      <div class="hero-foot">
-        <p class="hero-desc" data-i18n="hero_desc"></p>
-        <a class="btn" href="PDFs/Resume_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener" data-magnetic data-i18n="hero_cta">Download Resume</a>
-      </div>
-      <div class="hero-scroll" aria-hidden="true"><span data-i18n="hero_scroll">Scroll</span><i></i></div>
-    </section>
+  <!-- Wherever there is an <i class="stop">, the dot comes to stand as the full stop -->
+  <section class="motto">
+    <p class="big"><span data-t="quote">If one is describable, one is scriptable</span><i class="stop"></i></p>
+  </section>
 
-    <!-- STATEMENT -->
-    <section class="statement" id="statement">
-      <div class="statement-pin">
-        <p class="statement-text" id="quote"></p>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="about" data-section="about">
-      <div class="wrap about-grid">
-        <div class="about-head">
-          <h2 class="h2" data-i18n="about_title">About me</h2>
-          <p class="edu" data-i18n-html="about_edu"></p>
-        </div>
-        <ol class="timeline" id="timeline"></ol>
-      </div>
-
-      <div class="wrap skills">
-        <h3 class="h3" data-i18n="skills_title">Skillset</h3>
-        <ul class="skill-rows" id="skillRows"></ul>
-      </div>
-
-      <div class="marquee" aria-hidden="true" id="marquee">
-        <div class="marquee-track">
-          <span>Unity ✦ C# ✦ HLSL ✦ Shader Graph ✦ Render Feature ✦ ECS ✦ GOAP ✦ Profiling ✦ Optimization ✦ Unreal ✦ Blueprint ✦ C++ ✦ Networking ✦ </span>
-          <span>Unity ✦ C# ✦ HLSL ✦ Shader Graph ✦ Render Feature ✦ ECS ✦ GOAP ✦ Profiling ✦ Optimization ✦ Unreal ✦ Blueprint ✦ C++ ✦ Networking ✦ </span>
-        </div>
-      </div>
-
-      <div class="wrap mindset">
-        <h3 class="h3" data-i18n="mindset_title">Mindset</h3>
-        <ul class="mindset-list" id="mindsetList"></ul>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="projects" id="projects" data-section="projects">
-      <div class="wrap">
-        <h2 class="h2" data-i18n="projects_title">Projects</h2>
-      </div>
-      <div class="stack wrap">
-        <article class="panel" data-project="AXERAS">
-          <div class="panel-shade"></div>
-          <div class="panel-inner">
-            <div class="panel-text">
-              <h3 class="panel-title">AXERAS</h3>
-              <p class="panel-desc" data-i18n="p_AXERAS_desc"></p>
-              <ul class="tags" data-tags="p_AXERAS_tags"></ul>
-              <button class="btn btn-line" type="button" data-open="AXERAS" data-magnetic><span data-i18n="open_case">Open case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
-            </div>
-            <div class="panel-media"><img src="Images/AXERAS/Axeras.jpg" alt="AXERAS key art" loading="lazy" /></div>
-          </div>
-        </article>
-        <article class="panel" data-project="VirtualEscape">
-          <div class="panel-shade"></div>
-          <div class="panel-inner">
-            <div class="panel-text">
-              <h3 class="panel-title">Virtual Escape</h3>
-              <p class="panel-desc" data-i18n="p_VirtualEscape_desc"></p>
-              <ul class="tags" data-tags="p_VirtualEscape_tags"></ul>
-              <button class="btn btn-line" type="button" data-open="VirtualEscape" data-magnetic><span data-i18n="open_case">Open case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
-            </div>
-            <div class="panel-media"><img src="Images/VirtualEscape/MainMenu.png" alt="Virtual Escape main menu" loading="lazy" /></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CURRENT WORK: video unmasks as you scroll -->
-    <section class="work" id="work" data-section="work">
-      <div class="work-pin">
-        <div class="work-frame">
-          <video id="shaderVideo" muted loop playsinline preload="none" data-src="Images/CustomShader.mp4" aria-label="Unity custom shader for moving grass"></video>
-          <div class="work-vignette"></div>
-        </div>
-        <h2 class="work-title" data-i18n="work_title">Current Work</h2>
-        <p class="work-caption" data-i18n="work_caption"></p>
-      </div>
-      <div class="work-body">
-        <div class="wrap work-cols">
-          <div>
-            <h3 class="h3" data-i18n="work_done">Covered so far</h3>
-            <ul class="checks" id="workItems"></ul>
-          </div>
-          <div class="ongoing">
-            <h3 class="h3" data-i18n="work_ongoing_title">On-going</h3>
-            <p data-i18n="work_ongoing"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESUME -->
-    <section class="resume" id="resume" data-section="resume">
-      <div class="wrap">
-        <h2 class="h2" data-i18n="resume_title">Resume</h2>
-        <ul class="docs">
-          <li><a href="PDFs/Resume_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener"><span class="doc-name">Resume / CV</span><span class="doc-act"><span data-i18n="resume_open">Open PDF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span></a></li>
-          <li><a href="PDFs/Rirekisho_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener"><span class="doc-name" lang="ja">履歴書</span><span class="doc-act"><span data-i18n="resume_open">Open PDF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span></a></li>
-          <li><a href="PDFs/ShokumuKeirekiSho_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener"><span class="doc-name" lang="ja">職務経歴書</span><span class="doc-act"><span data-i18n="resume_open">Open PDF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- CONTACT: the particles gather into a smile -->
-    <section class="contact" id="contact" data-section="contact">
-      <div class="wrap contact-inner">
-        <h2 class="h2" data-i18n="contact_title">Contact</h2>
-        <a class="mail" href="mailto:leeweixuan9@gmail.com" data-magnetic>leeweixuan9@gmail.com</a>
-        <dl class="contact-list">
-          <div><dt data-i18n="contact_mobile">Mobile</dt><dd><a href="tel:+60178374593">(+60)17-8374593</a></dd></div>
-          <div><dt data-i18n="contact_github">GitHub</dt><dd><a href="https://github.com/AlwaysBeHappy0420" target="_blank" rel="noopener">github.com/AlwaysBeHappy0420</a></dd></div>
-        </dl>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <p>© <span id="year">2026</span> <span data-i18n="name">Lee Wei Xuan</span>. <span data-i18n="footer_rights">All rights reserved.</span></p>
-      <a href="https://github.com/AlwaysBeHappy0420/AlwaysBeHappy_LeeWeiXuan" target="_blank" rel="noopener" data-i18n="footer_source">Source of this site</a>
+  <section class="about">
+    <div class="cols">
+      <h2 id="about"><span data-t="about_title">About me</span><i class="stop"></i></h2>
+      <p data-h="about_edu">Holding a Bachelor of Science (Honours) Game Development (CGPA 3.2 out of 4) from Universiti Tunku Abdul Rahman in Selangor, Malaysia.</p>
     </div>
-  </footer>
+    <ol id="timeline"></ol>
+    <h2><span data-t="skills_title">Skillset</span><i class="stop"></i></h2>
+    <dl id="skills"></dl>
+    <h2><span data-t="mindset_title">Mindset</span><i class="stop"></i></h2>
+    <ul id="mindset"></ul>
+  </section>
 
-  <!-- CASE STUDY OVERLAY -->
-  <div class="case" id="case" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
-    <div class="case-scroll" id="caseScroll" data-lenis-prevent></div>
-  </div>
+  <section class="projects" aria-labelledby="projects-t">
+    <h2 class="sr" id="projects-t" data-t="projects_title">Projects</h2>
+    <article data-p="escape" id="projects">
+      <div class="pic"><img src="media/escape.jpg" alt="Virtual Escape main menu" width="1400" height="790"></div>
+      <div class="txt"><h3>Virtual Escape</h3><p data-t="p_VirtualEscape_desc">My Final Year Project for UTAR, 2025.</p><ul class="tags" data-tags="p_VirtualEscape_tags"></ul><button class="btn" data-open="escape" data-t="open_case">Open case study</button></div>
+    </article>
+    <article data-p="axeras">
+      <div class="pic"><img src="media/axeras.jpg" alt="AXERAS key art" width="616" height="354"></div>
+      <div class="txt"><h3>AXERAS</h3><p data-t="p_AXERAS_desc">Project I took part in during my internship.</p><ul class="tags" data-tags="p_AXERAS_tags"></ul><button class="btn" data-open="axeras" data-t="open_case">Open case study</button></div>
+    </article>
+  </section>
 
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="vendor/lenis.min.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/projects.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/main.js"></script>
+  <section class="work">
+    <h2 id="work"><span data-t="work_title">Current Work</span><i class="stop"></i></h2>
+    <figure>
+      <video id="grass" muted loop playsinline preload="none" poster="media/grass.jpg" width="1280" height="720" data-src="media/grass.mp4" aria-label="Unity custom shader for moving grass"></video>
+      <figcaption data-t="work_caption">Unity Custom Shader for Moving Grass (Updated 20/02/2025)</figcaption>
+    </figure>
+    <div class="cols">
+      <div><h3 data-t="work_done">Covered so far</h3><ul id="done"></ul></div>
+      <div><h3 data-t="work_ongoing_title">On-going</h3><p data-t="work_ongoing">Improving my skills on Unity HLSL, Render Feature, ECS, and UE C/C++.</p></div>
+    </div>
+  </section>
+
+  <section class="resume">
+    <h2 id="resume"><span data-t="resume_title">Resume</span><i class="stop"></i></h2>
+    <ul>
+      <li><a href="PDFs/Resume_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener"><b>Resume / CV</b><span data-t="resume_open">Open PDF</span></a></li>
+      <li><a href="PDFs/Rirekisho_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener"><b class="ja">履歴書</b><span data-t="resume_open">Open PDF</span></a></li>
+      <li><a href="PDFs/ShokumuKeirekiSho_LeeWeiXuan_2025.pdf" target="_blank" rel="noopener"><b class="ja">職務経歴書</b><span data-t="resume_open">Open PDF</span></a></li>
+    </ul>
+  </section>
+
+  <!-- .view is left empty: the valley, the sun and the moon are painted there -->
+  <section class="contact">
+    <div class="view" id="contact"></div>
+    <h2 class="sr" data-t="contact_title">Contact</h2>
+    <a id="mail" href="mailto:leeweixuan9@gmail.com">leeweixuan9@gmail.com</a>
+    <p class="links"><a href="tel:+60178374593">(+60)17-8374593</a><a href="https://github.com/AlwaysBeHappy0420" target="_blank" rel="noopener">GitHub</a></p>
+    <footer>© <span id="year">2026</span> <span data-t="name">Lee Wei Xuan</span>. <span data-t="footer_rights">All rights reserved.</span> <a href="https://github.com/AlwaysBeHappy0420/AlwaysBeHappy_LeeWeiXuan" target="_blank" rel="noopener" data-t="footer_source">Source of this site</a></footer>
+  </section>
+</main>
+
+<!-- A project opens as a level map -->
+<div id="iris"></div>
+<div id="case" role="dialog" aria-modal="true" aria-labelledby="case-t" hidden>
+  <svg id="deco" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 400"></svg>
+  <div class="top"><button id="close" data-t="case_close">Close</button><h2 id="case-t"></h2></div>
+  <div id="reel" tabindex="0"></div>
+  <div id="map"></div>
+</div>
+<div id="zoom" role="dialog" aria-modal="true" hidden><img alt=""></div>
+
+<svg id="ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><g id="eyes"><ellipse cx="33" cy="48" rx="8.5" ry="13"/><ellipse cx="67" cy="48" rx="8.5" ry="13"/></g></svg>
+
+<script src="js/name.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/cases.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

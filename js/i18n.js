@@ -1,9 +1,10 @@
-/* UI strings. Project case-study text lives in projects.js */
+/* All text on the page, in four languages. The project pages are in cases.js.
+   \u200b marks a good place for a line break in the big quote; it is invisible.
+   After adding Chinese or Japanese characters that were not used before, run tools/build_fonts.py. */
 window.I18N = {
   en: {
     htmlLang: "en",
     name: "Lee Wei Xuan",
-    particleName: "Lee Wei Xuan",
     metaTitle: "Lee Wei Xuan – Game Developer",
     nav_about: "About",
     nav_projects: "Projects",
@@ -14,7 +15,6 @@ window.I18N = {
     hero_desc:
       "I am a Malaysian game developer, and you’ve come to the right place if you’re looking for a strong and reliable one.",
     hero_cta: "Download Resume",
-    hero_scroll: "Scroll",
     quote: "If one is describable, one is scriptable.",
     about_title: "About me",
     about_edu:
@@ -68,13 +68,16 @@ window.I18N = {
     footer_source: "Source of this site",
     case_close: "Close",
     case_next: "Next project",
-    case_chapter_link: "Jump to the code",
+    loading: "Loading",
+    loading_letters: "loading",
+    case_about: "Intro",
+    case_tasks: "What I did",
+    case_zoom: "Enlarge",
   },
 
   zh: {
     htmlLang: "zh-CN",
     name: "李维旋",
-    particleName: "李维旋",
     metaTitle: "李维旋 – 游戏开发者",
     nav_about: "关于我",
     nav_projects: "项目",
@@ -85,8 +88,7 @@ window.I18N = {
     hero_desc:
       "我是一名马来西亚的游戏开发者，如果你正在寻找一位有充足实力、值得信赖的游戏开发人员，这里是正确的选择。",
     hero_cta: "下载履历",
-    hero_scroll: "向下滚动",
-    quote: "如果一样事情可以被描述，那么它就可以被程序编写。",
+    quote: "如果一样事情\u200b可以被描述，那么它就可以\u200b被程序编写。",
     about_title: "关于我",
     about_edu:
       '持有 <a href="https://study.utar.edu.my/game-development.php" target="_blank" rel="noopener">Bachelor of Science (Honours) Game Development（游戏开发）</a> <b>(CGPA 3.2 out of 4)</b> 的文凭，毕业于位于 Selangor, Malaysia 的 Universiti Tunku Abdul Rahman。',
@@ -139,13 +141,89 @@ window.I18N = {
     footer_source: "本站源码",
     case_close: "关闭",
     case_next: "下一个项目",
-    case_chapter_link: "跳到代码部分",
+    loading: "加载中",
+    loading_letters: "加载中",
+    case_about: "简介",
+    case_tasks: "我做了什么",
+    case_zoom: "放大",
+  },
+
+  hant: {
+    htmlLang: "zh-Hant",
+    name: "李維旋",
+    metaTitle: "李維旋 – 遊戲開發者",
+    nav_about: "關於我",
+    nav_projects: "專案",
+    nav_work: "目前進度",
+    nav_resume: "履歷",
+    nav_contact: "聯絡我",
+    menu: "選單",
+    hero_desc:
+      "我是一名馬來西亞的遊戲開發者，如果你正在尋找一位有充足實力、值得信賴的遊戲開發人員，這裡是正確的選擇。",
+    hero_cta: "下載履歷",
+    quote: "如果一樣事情\u200b可以被描述，那麼它就可以\u200b被程式編寫。",
+    about_title: "關於我",
+    about_edu:
+      '持有 <a href="https://study.utar.edu.my/game-development.php" target="_blank" rel="noopener">Bachelor of Science (Honours) Game Development（遊戲開發）</a> <b>(CGPA 3.2 out of 4)</b> 的文憑，畢業於位於 Selangor, Malaysia 的 Universiti Tunku Abdul Rahman。',
+    tl: [
+      { d: "2023年1月", t: "就讀於 UTAR" },
+      { d: "2025年6月 – 10月", t: "在 Inverse Atelier 擔任實習遊戲開發人員" },
+      { d: "2026年2月", t: "畢業於 UTAR" },
+    ],
+    skills_title: "技能",
+    skills: [
+      { k: "Unity", v: "可熟悉運用 2D 以及 3D C# Coding，包括 <b>Shader Programming、Profiling、Debugging、Optimization、Networking</b>。" },
+      { k: "Unreal", v: "有使用經驗，可使用 <b>Blueprint</b> 與 <b>C/C++</b> 進行遊戲開發。" },
+      { k: "網站", v: "有製作個人網站的經驗。熟悉 <b>JavaScript、HTML、CSS、PHP、MySQL</b>。" },
+      { k: "開發日誌", v: "熟悉寫開發日誌。" },
+      { k: "語言", v: "獲得日語 <b>(N1)</b> 證書。母語為英文、中文（簡體/繁體）、馬來文、客家語、粵語，以及一部分福建話（閩南語）。" },
+    ],
+    mindset_title: "個人思想",
+    mindset: [
+      "享受開發遊戲的過程，因為它總能給我提供一種成就感。",
+      "抱有對新事物的好奇心，因其總能讓我認識新的世界。",
+      "抱有對事物追根究底的精神，因其總能讓我理解事物運轉的邏輯。",
+      "在壓力下也能有良好表現，也絕不會延遲事物的完成日期。",
+    ],
+    projects_title: "專案",
+    open_case: "查看專案詳情",
+    p_AXERAS_desc: "實習時期參與的專案。",
+    p_AXERAS_tags: ["Unity", "GOAP AI", "UI 系統"],
+    p_VirtualEscape_desc: "畢業前所製作的遊戲（UTAR 畢業專案，2025）。",
+    p_VirtualEscape_tags: ["Unity 2D", "12 週", "唯一程式設計師"],
+    work_title: "目前進度",
+    work_caption: "透過 Unity 自製的 Shader 來達成搖曳狀態的草（更新於 20/02/2025）",
+    work_done: "已學習",
+    work_items: [
+      "Unity 基礎：Animator，C# 腳本，基礎數學在 Unity 中的應用。",
+      "C/C++ 基礎，HTML，CSS，JavaScript，PHP，MySQL。",
+      "動畫原理，遊戲物理，資料結構與演算法，基礎 3D 建模。",
+      "虛幻引擎 Blueprint，手機遊戲開發。",
+      "腳本設計模式，Unity Renderer Feature 基礎，Shader Graph，遊戲 AI。",
+      "實習。",
+    ],
+    work_ongoing_title: "進行中",
+    work_ongoing: "目前正在提升 Unity HLSL、Renderer Feature、ECS 以及 UE C/C++ 的技能。",
+    resume_title: "履歷",
+    resume_open: "開啟 PDF",
+    contact_title: "聯絡我",
+    contact_email: "信箱",
+    contact_mobile: "手機",
+    contact_github: "GitHub",
+    footer_rights: "保留所有權利。",
+    footer_source: "本站原始碼",
+    case_close: "關閉",
+    case_next: "下一個專案",
+    loading: "載入中",
+    loading_letters: "載入中",
+    case_about: "簡介",
+    case_tasks: "我做了什麼",
+    case_zoom: "放大",
   },
 
   jp: {
     htmlLang: "ja",
     name: "リ イセン",
-    particleName: "李維旋",
     metaTitle: "李維旋（リ イセン）– ゲーム開発者",
     nav_about: "自己紹介",
     nav_projects: "プロジェクト",
@@ -156,8 +234,7 @@ window.I18N = {
     hero_desc:
       "優秀で信頼できるゲーム開発者をお探しでしたら、ここはまさにうってつけの場所です。",
     hero_cta: "履歴書をダウンロード",
-    hero_scroll: "スクロール",
-    quote: "記述可能なものは、すべてプログラムによって実現できる。",
+    quote: "記述可能なものは、すべて\u200bプログラムによって\u200b実現できる。",
     about_title: "自己紹介",
     about_edu:
       '<a href="https://study.utar.edu.my/game-development.php" target="_blank" rel="noopener">Bachelor of Science (Honours) Game Development（ゲーム開発）</a> <b>(CGPA 4点満点中3.2)</b> の学位を取得し、マレーシア・セランゴール州の Universiti Tunku Abdul Rahman を卒業しました。',
@@ -210,6 +287,10 @@ window.I18N = {
     footer_source: "このサイトのソース",
     case_close: "閉じる",
     case_next: "次のプロジェクト",
-    case_chapter_link: "コード部分へ",
+    loading: "読み込み中",
+    loading_letters: "読込中",
+    case_about: "紹介",
+    case_tasks: "担当したこと",
+    case_zoom: "拡大",
   },
 };
